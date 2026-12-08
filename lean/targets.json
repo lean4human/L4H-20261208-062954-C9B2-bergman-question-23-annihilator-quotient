@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-062954-C9B2-bergman-question-23-annihilator-quotient",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $F$ be a field, $R$ a commutative associative $F$-algebra (possibly without an identity), and $V\\subseteq R$ a finite-dimensional $F$-subspace. For each positive integer $n$, define the subspace\n$$\nV^n=\\operatorname{span}_F\\{v_1\\cdots v_n : v_1,\\ldots,v_n\\in V\\}.\n$$\nFor a subspace $W\\subseteq R$, write\n$$\n\\operatorname{Ann}_V(W)=\\{x\\in V : xw=0\\text{ for every }w\\in W\\}.\n$$\nMust the inequality\n$$\n\\dim_F\\bigl(V/\\operatorname{Ann}_V(V^n)\\bigr)\\leq \\dim_F V^n\n$$\nhold for every such $F,R,V$ and every positive integer $n$?",
+          "title": "Bergman’s Question 23 on the dimension of an annihilator quotient",
+          "value": "The inequality asks whether the dimension of the span of n-fold products bounds the number of independent directions in V detected by multiplication against that span."
+        },
+        "zh": {
+          "statement": "设 $F$ 为域，$R$ 为允许无单位元的交换结合 $F$-代数，$V\\subseteq R$ 为有限维 $F$-线性子空间。对每个正整数 $n$，定义\n$$\nV^n=\\operatorname{span}_F\\{v_1\\cdots v_n : v_1,\\ldots,v_n\\in V\\}.\n$$\n对任意子空间 $W\\subseteq R$，记\n$$\n\\operatorname{Ann}_V(W)=\\{x\\in V : xw=0\\text{ 对每个 }w\\in W\\text{ 都成立}\\}.\n$$\n对所有这样的 $F,R,V$ 和每个正整数 $n$，是否都有\n$$\n\\dim_F\\bigl(V/\\operatorname{Ann}_V(V^n)\\bigr)\\leq \\dim_F V^n\n$$\n成立？",
+          "title": "伯格曼第 23 问（零化子商的维数）",
+          "value": "这个不等式问的是，n 重乘积张成空间的维数能否控制 V 中可以通过与该空间相乘而区分的独立方向数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "George M. Bergman"
+        ],
+        "locator": "arXiv:1206.0326v2, §6, Question 23, p. 12, equation (22), with the definition of Ann on p. 11 and Conventions 2 on p. 2. The author’s final typeset copy places Question 23 on p. 16.",
+        "path": "README.md",
+        "prior_credit": "Bergman posed Question 23 in the June 2012 arXiv v1 and retained it in v2, where he reports believing he had proved the bound when dim V^n ≤ 4. Richard P. Stanley’s 1978 Example 4.3 supplies the classical shifted-dual idealization. TrureTuring applies that construction to Question 23 and formalizes its refutation in BergmanQuestion23Refutation.result at 6a75e45ffa17e072af804ba14016546336421869. The witness has ambient dimension 39 over ℚ, n = 2, annihilator zero and quotient and product-space dimensions 13 and 12. The family theorem gives counterexamples over every field for each n ≥ 2 and unbounded quotient-to-product dimension ratios at fixed field and exponent. Historical priority for the explicit resolution remains unverified.",
+        "revision": "53c6c17f518a48543d7bee6b22253e3b57416b81",
+        "sha256": "2cf8df4b0ada079776ec8a791ef640dbbb1e912cd26dd56cb31983c3e8c0fd99"
+      },
+      "state": "preparing",
+      "target_digest": "93c91e3010ae943cbbabb0c0abc21d7179a69e74c58aad042430fd0e34718564"
+    }
+  }
 }
