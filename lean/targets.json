@@ -24,6 +24,30 @@
           "value": "这个不等式问的是，n 重乘积张成空间的维数能否控制 V 中可以通过与该空间相乘而区分的独立方向数。"
         }
       },
+      "review": {
+        "boundary_cases": "The n = 1 case is the standard dimension bound for a quotient of V. The V = 0 case is 0 ≤ 0. In v2 the author reports believing he proved the bound for dim_F V^n ≤ 4.",
+        "correspondence": {
+          "conclusion": "The quotient of V by the annihilator of the mixed products has F-dimension at most that of the mixed product span.",
+          "correspondence": "Use k = n − 1. Both dimensions use the exact spaces in the source and the same scalar field.",
+          "definitions": "The recursive bilinear images give the mixed product span starting at exponent one. The relative annihilator is a submodule of V defined by pointwise vanishing on that span.",
+          "hypotheses": "F is any field, R has F-bilinear associative commutative multiplication, V is a finite-dimensional F-subspace, and n is positive.",
+          "reviewer": "site-review-IU2r9rKmUafIQEj95XT8czkB9XDd1pp9YXHlw5g9wp4",
+          "scope": "The complete yes-or-no inequality in Question 23, with the positive assertion registered. The other numbered questions concern different objects and conclusions.",
+          "source_statement": "George M. Bergman, Thoughts on Eggert’s Conjecture, arXiv:1206.0326v2 §6 Question 23, equation (22), p. 12. The relative annihilator is defined on p. 11 and the algebra and mixed-product conventions are on p. 2."
+        },
+        "dependencies": "The target uses only the three Mathlib imports in Target.lean. Fixed TrureTuring revision 6a75e45ffa17e072af804ba14016546336421869 gives the full negation through BergmanQuestion23Refutation.result.",
+        "domains": "The closed target uses Type for F and R and places no characteristic, identity, ambient dimension or nilpotence hypothesis on the field or algebra. V is the finite-dimensional subtype.",
+        "evidence": {
+          "audit_sha256": "64a984b9b9d48d2e29ef92671505737aef20059b687a858534815d43ac69f667",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3e5236baa0c4224bb27d945705dbae8a5a272eb290fa2df3139d289c7546fda2"
+        },
+        "nonvacuity": "Ordinary field multiplication gives instances. The truncated monomial idealization over ℚ at n = 2 has zero relative annihilator and gives 13 > 12.",
+        "preparer": "site-publication-53c6c17f518a48543d7bee6b22253e3b57416b81",
+        "reviewer": "site-review-IU2r9rKmUafIQEj95XT8czkB9XDd1pp9YXHlw5g9wp4",
+        "source_sha256": "2cf8df4b0ada079776ec8a791ef640dbbb1e912cd26dd56cb31983c3e8c0fd99",
+        "target_digest": "93c91e3010ae943cbbabb0c0abc21d7179a69e74c58aad042430fd0e34718564"
+      },
       "source": {
         "authors": [
           "George M. Bergman"
@@ -34,7 +58,7 @@
         "revision": "53c6c17f518a48543d7bee6b22253e3b57416b81",
         "sha256": "2cf8df4b0ada079776ec8a791ef640dbbb1e912cd26dd56cb31983c3e8c0fd99"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "93c91e3010ae943cbbabb0c0abc21d7179a69e74c58aad042430fd0e34718564"
     }
   }

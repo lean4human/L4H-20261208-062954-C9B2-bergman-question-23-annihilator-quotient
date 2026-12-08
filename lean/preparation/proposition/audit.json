@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "This domain includes V = 0, zero multiplication and an algebra with an identity. It includes R of infinite F-dimension.",
+      "clause": "algebra_and_subspace",
+      "conclusion": "These quantifiers and hypotheses set the domain of the dimension inequality in (22).",
+      "definitions": "A curried linear map gives an F-bilinear product. The next two hypotheses are associativity and commutativity. V is an F-submodule of R.",
+      "dependencies": "Mathlib Field, Module, LinearMap, Submodule, and FiniteDimensional.",
+      "hypotheses": "The field may have any characteristic. V alone is assumed finite-dimensional. The algebra may have an identity, with nilpotence also optional.",
+      "nonvacuity": "For example F = R = ℚ with ordinary multiplication and V = R meets the hypotheses. The rational truncated idealization gives the strict failure at n = 2.",
+      "quantifiers": "For every field F, every F-vector space R with multiplication, and every finite-dimensional F-subspace V.",
+      "scope_and_credit": "Bergman states this domain in Question 23 together with Conventions 2. The portal and fixed upstream use Lean Type at universe zero, which contains the specified rational witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index k = 0 gives n = 1 and k = 1 gives V^2. The identity is unnecessary.",
+      "clause": "mixed_positive_products",
+      "conclusion": "Induction gives precisely the space V^n in Conventions 2. Images of pairs of finite generating sets give finite generating sets at every step.",
+      "definitions": "The base case gives V. The recursive bilinear image is the linear span of products of one vector from V and one vector from the preceding product space.",
+      "dependencies": "Mathlib Submodule.map₂ and finite generation of a bilinear image.",
+      "hypotheses": "F-bilinearity permits distributing across every intermediate span. Associativity gives the usual product of n factors.",
+      "nonvacuity": "For V = F inside R = F, every such span contains the unit and hence is all of F.",
+      "quantifiers": "Every positive exponent n occurs exactly once as k + 1 for k in ℕ. All n factors independently range over V.",
+      "scope_and_credit": "Conventions 2 explicitly distinguish V^n, involving mixed products, from V^(n), consisting of pure powers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When W is zero the annihilator is all of V. When an element of W acts injectively on V the annihilator is zero.",
+      "clause": "relative_annihilator",
+      "conclusion": "Taking W = V^n gives the precise submodule by which V is quotiented in (22).",
+      "definitions": "The carrier lives in the subtype V. The equation μ x.val w = 0 expresses xW = {0}. The map_add and map_smul laws give closure.",
+      "dependencies": "Mathlib Submodule and linear-map identities.",
+      "hypotheses": "The subspace operations on W include 0, and both product arguments belong to the same F-algebra.",
+      "nonvacuity": "In the rational counterexample with n = 2 the annihilator is zero and V has dimension 13.",
+      "quantifiers": "For each x in V, the condition quantifies over every w in W.",
+      "scope_and_credit": "Bergman defines Ann_V W immediately before Question 23. Commutativity also identifies the left and right annihilator conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the quotient dimension is at most dim_F V. At V = 0 both sides are zero.",
+      "clause": "dimension_bound",
+      "conclusion": "The portal asks for the inequality quotient dimension ≤ product dimension. It is the positive proposition in the yes-or-no Question 23.",
+      "definitions": "The left is finrank of the actual quotient of V by the relative annihilator, and the right is finrank of the mixed product span.",
+      "dependencies": "Mathlib Module.finrank, Submodule quotients and finite-dimensional bilinear images. The fixed declaration BergmanQuestion23Refutation.result gives the closed negation.",
+      "hypotheses": "Finite-dimensionality of the quotient follows from V. Finite-dimensionality of the product span follows from the recursion and bilinearity.",
+      "nonvacuity": "At n = 2 the rational truncated idealization gives quotient dimension 13 and product-span dimension 12.",
+      "quantifiers": "The same F is used for both sides, for every admissible R, V and positive n.",
+      "scope_and_credit": "Bergman first posed the question in the June 2012 arXiv v1. His v2 small-dimension remark reports a partial result. Stanley supplied the classical idealization and TrureTuring formalized its application to Question 23.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3e5236baa0c4224bb27d945705dbae8a5a272eb290fa2df3139d289c7546fda2",
+  "repository": "lean4human/L4H-20261208-062954-C9B2-bergman-question-23-annihilator-quotient",
+  "reviewer_operation": "site-review-IU2r9rKmUafIQEj95XT8czkB9XDd1pp9YXHlw5g9wp4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conventions 2 on p. 2, the relative annihilator definition on p. 11, and Question 23 with (22) on p. 12 provide the entire statement. The four anchors cover the field and algebra, the finite-dimensional subspace, all positive exponents and mixed spans, the annihilator, and both sides of the bound. Bergman’s following comment is evidence about a limited range. Questions 15 and 19 on pp. 6–8 concern distinct pure-power assertions.",
+  "source_digest": "2cf8df4b0ada079776ec8a791ef640dbbb1e912cd26dd56cb31983c3e8c0fd99",
+  "target_id": "proposition"
+}
