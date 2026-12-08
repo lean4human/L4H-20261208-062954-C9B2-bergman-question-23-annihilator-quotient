@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F$ be a field, $R$ a commutative associative $F$-algebra (possibly without an identity), and $V\\subseteq R$ a finite-dimensional $F$-subspace.",
+      "id": "algebra_and_subspace",
+      "lean_fragment": "  ∀ (F R : Type) [Field F] [AddCommGroup R] [Module F R]\n    (μ : R →ₗ[F] R →ₗ[F] R),\n    (∀ x y z, μ (μ x y) z = μ x (μ y z)) →\n    (∀ x y, μ x y = μ y x) →\n    ∀ (V : Submodule F R), FiniteDimensional F V → ∀ k : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, define the subspace",
+      "id": "mixed_positive_products",
+      "lean_fragment": "def BergmanQ23.mixedPower {F R : Type*} [Field F] [AddCommGroup R] [Module F R]\n    (μ : R →ₗ[F] R →ₗ[F] R) (V : Submodule F R) : ℕ → Submodule F R\n  | 0 => V\n  | k + 1 => Submodule.map₂ μ V (BergmanQ23.mixedPower μ V k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{Ann}_V(W)=\\{x\\in V : xw=0\\text{ for every }w\\in W\\}.",
+      "id": "relative_annihilator",
+      "lean_fragment": "carrier := {x | ∀ w ∈ W, μ x.val w = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\dim_F\\bigl(V/\\operatorname{Ann}_V(V^n)\\bigr)\\leq \\dim_F V^n",
+      "id": "dimension_bound",
+      "lean_fragment": "      Module.finrank F (V ⧸ BergmanQ23.relativeAnnihilator μ V (BergmanQ23.mixedPower μ V k)) ≤\n        Module.finrank F (BergmanQ23.mixedPower μ V k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-53c6c17f518a48543d7bee6b22253e3b57416b81",
+  "reading": {
+    "en": {
+      "contribution": "The statement formalizes Bergman’s Question 23, with every positive exponent and the actual annihilator quotient. The cited TrureTuring refutation uses a rational example with quotient and product-space dimensions 13 and 12 at exponent two.",
+      "credit": "George M. Bergman posed the question in 2012 and retained it as (22) in arXiv v2 and the 2014 publication. Richard P. Stanley’s 1978 Example 4.3 supplies the classical shifted-dual idealization. TrureTuring formalized the application to this question.",
+      "motivation": "How many independent directions of a subspace remain detectable by multiplication against its n-fold product span?",
+      "statement": "Let $F$ be a field, $R$ a commutative associative $F$-algebra (possibly without an identity), and $V\\subseteq R$ a finite-dimensional $F$-subspace. For each positive integer $n$, define the subspace\n$$\nV^n=\\operatorname{span}_F\\{v_1\\cdots v_n : v_1,\\ldots,v_n\\in V\\}.\n$$\nFor a subspace $W\\subseteq R$, write\n$$\n\\operatorname{Ann}_V(W)=\\{x\\in V : xw=0\\text{ for every }w\\in W\\}.\n$$\nMust the inequality\n$$\n\\dim_F\\bigl(V/\\operatorname{Ann}_V(V^n)\\bigr)\\leq \\dim_F V^n\n$$\nhold for every such $F,R,V$ and every positive integer $n$?",
+      "title": "Bergman’s Question 23 on the dimension of an annihilator quotient"
+    },
+    "zh": {
+      "contribution": "形式化保留第 23 问的所有正整数指数，并按原文取相对零化子商。所引 TrureTuring 反证在有理数域取指数 2，商和乘积空间的维数分别为 13 与 12。",
+      "credit": "乔治·M. 伯格曼于 2012 年提出此问，并在 arXiv v2 与 2014 年出版稿中保留为式（22）。Richard P. Stanley 的 1978 年论文例 4.3 给出移位对偶理想化，TrureTuring 将该构造用于本题并完成形式化。",
+      "motivation": "用 n 重乘积张成空间中的向量做乘法时，能区分原子空间中的多少个独立方向？",
+      "statement": "设 $F$ 为域，$R$ 为允许无单位元的交换结合 $F$-代数，$V\\subseteq R$ 为有限维 $F$-线性子空间。对每个正整数 $n$，定义\n$$\nV^n=\\operatorname{span}_F\\{v_1\\cdots v_n : v_1,\\ldots,v_n\\in V\\}.\n$$\n对任意子空间 $W\\subseteq R$，记\n$$\n\\operatorname{Ann}_V(W)=\\{x\\in V : xw=0\\text{ 对每个 }w\\in W\\text{ 都成立}\\}.\n$$\n对所有这样的 $F,R,V$ 和每个正整数 $n$，是否都有\n$$\n\\dim_F\\bigl(V/\\operatorname{Ann}_V(V^n)\\bigr)\\leq \\dim_F V^n\n$$\n成立？",
+      "title": "伯格曼第 23 问（零化子商的维数）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-062954-C9B2-bergman-question-23-annihilator-quotient",
+  "review_scope": {
+    "boundary_cases": "The n = 1 case is the standard dimension bound for a quotient of V. The V = 0 case is 0 ≤ 0. In v2 the author reports believing he proved the bound for dim_F V^n ≤ 4.",
+    "correspondence": {
+      "conclusion": "The quotient of V by the annihilator of the mixed products has F-dimension at most that of the mixed product span.",
+      "correspondence": "Use k = n − 1. Both dimensions use the exact spaces in the source and the same scalar field.",
+      "definitions": "The recursive bilinear images give the mixed product span starting at exponent one. The relative annihilator is a submodule of V defined by pointwise vanishing on that span.",
+      "hypotheses": "F is any field, R has F-bilinear associative commutative multiplication, V is a finite-dimensional F-subspace, and n is positive.",
+      "reviewer": "site-review-IU2r9rKmUafIQEj95XT8czkB9XDd1pp9YXHlw5g9wp4",
+      "scope": "The complete yes-or-no inequality in Question 23, with the positive assertion registered. The other numbered questions concern different objects and conclusions.",
+      "source_statement": "George M. Bergman, Thoughts on Eggert’s Conjecture, arXiv:1206.0326v2 §6 Question 23, equation (22), p. 12. The relative annihilator is defined on p. 11 and the algebra and mixed-product conventions are on p. 2."
+    },
+    "dependencies": "The target uses only the three Mathlib imports in Target.lean. Fixed TrureTuring revision 6a75e45ffa17e072af804ba14016546336421869 gives the full negation through BergmanQuestion23Refutation.result.",
+    "domains": "The closed target uses Type for F and R and places no characteristic, identity, ambient dimension or nilpotence hypothesis on the field or algebra. V is the finite-dimensional subtype.",
+    "nonvacuity": "Ordinary field multiplication gives instances. The truncated monomial idealization over ℚ at n = 2 has zero relative annihilator and gives 13 > 12.",
+    "preparer": "site-publication-53c6c17f518a48543d7bee6b22253e3b57416b81",
+    "reviewer": "site-review-IU2r9rKmUafIQEj95XT8czkB9XDd1pp9YXHlw5g9wp4",
+    "source_sha256": "2cf8df4b0ada079776ec8a791ef640dbbb1e912cd26dd56cb31983c3e8c0fd99",
+    "target_digest": "93c91e3010ae943cbbabb0c0abc21d7179a69e74c58aad042430fd0e34718564"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "George M. Bergman"
+    ],
+    "locator": "arXiv:1206.0326v2, §6, Question 23, p. 12, equation (22), with the definition of Ann on p. 11 and Conventions 2 on p. 2. The author’s final typeset copy places Question 23 on p. 16.",
+    "path": "README.md",
+    "prior_credit": "Bergman posed Question 23 in the June 2012 arXiv v1 and retained it in v2, where he reports believing he had proved the bound when dim V^n ≤ 4. Richard P. Stanley’s 1978 Example 4.3 supplies the classical shifted-dual idealization. TrureTuring applies that construction to Question 23 and formalizes its refutation in BergmanQuestion23Refutation.result at 6a75e45ffa17e072af804ba14016546336421869. The witness has ambient dimension 39 over ℚ, n = 2, annihilator zero and quotient and product-space dimensions 13 and 12. The family theorem gives counterexamples over every field for each n ≥ 2 and unbounded quotient-to-product dimension ratios at fixed field and exponent. Historical priority for the explicit resolution remains unverified.",
+    "revision": "53c6c17f518a48543d7bee6b22253e3b57416b81",
+    "sha256": "2cf8df4b0ada079776ec8a791ef640dbbb1e912cd26dd56cb31983c3e8c0fd99"
+  },
+  "source_digest": "2cf8df4b0ada079776ec8a791ef640dbbb1e912cd26dd56cb31983c3e8c0fd99",
+  "sources": {
+    "README.md": {
+      "sha256": "2cf8df4b0ada079776ec8a791ef640dbbb1e912cd26dd56cb31983c3e8c0fd99"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Dimension.Constructions\nimport Mathlib.LinearAlgebra.FiniteDimensional.Defs\nimport Mathlib.RingTheory.Finiteness.Bilinear\n\n/-- The span of products of exactly `k + 1` elements of `V`. -/\ndef BergmanQ23.mixedPower {F R : Type*} [Field F] [AddCommGroup R] [Module F R]\n    (μ : R →ₗ[F] R →ₗ[F] R) (V : Submodule F R) : ℕ → Submodule F R\n  | 0 => V\n  | k + 1 => Submodule.map₂ μ V (BergmanQ23.mixedPower μ V k)\n\n/-- The subspace of `V` consisting of vectors whose product with every vector of `W` is zero. -/\ndef BergmanQ23.relativeAnnihilator {F R : Type*} [Field F] [AddCommGroup R] [Module F R]\n    (μ : R →ₗ[F] R →ₗ[F] R) (V W : Submodule F R) : Submodule F V where\n  carrier := {x | ∀ w ∈ W, μ x.val w = 0}\n  zero_mem' := by intro w hw; simp\n  add_mem' hx hy := by intro w hw; simp [map_add, hx w hw, hy w hw]\n  smul_mem' a x hx := by intro w hw; simp [map_smul, hx w hw]\n\n/-- George M. Bergman, Thoughts on Eggert's Conjecture, §6, Question 23, (22).\nThe exponent is `k + 1`, so `k = 0` gives the case `n = 1`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (F R : Type) [Field F] [AddCommGroup R] [Module F R]\n    (μ : R →ₗ[F] R →ₗ[F] R),\n    (∀ x y z, μ (μ x y) z = μ x (μ y z)) →\n    (∀ x y, μ x y = μ y x) →\n    ∀ (V : Submodule F R), FiniteDimensional F V → ∀ k : ℕ,\n      Module.finrank F (V ⧸ BergmanQ23.relativeAnnihilator μ V (BergmanQ23.mixedPower μ V k)) ≤\n        Module.finrank F (BergmanQ23.mixedPower μ V k)\n",
+    "state": "preparing",
+    "target_digest": "93c91e3010ae943cbbabb0c0abc21d7179a69e74c58aad042430fd0e34718564"
+  },
+  "target_id": "proposition"
+}
